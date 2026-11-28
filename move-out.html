@@ -1,0 +1,534 @@
+<title>Move-Out Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column "today first" app. Destination colours act like label tape on boxes and carry through every tab. */
+:root {
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #F4F5F8; --surface: #FFFFFF; --ink: #18202C; --muted: #596373; --line: #DCE0E8;
+  --accent: #2443C8; --accent-ink: #FFFFFF; --ok: #1E7A46; --soft: #ECEFF6;
+  --small-bg: #E3ECFF; --small-fg: #1D45B8;
+  --house-bg: #DDF1E4; --house-fg: #1A6B3A;
+  --give-bg: #FFEBCC; --give-fg: #8A5200;
+  --toss-bg: #E8EAEE; --toss-fg: #4A5262;
+  --hold-bg: #EDE4FA; --hold-fg: #5B31A0;
+  --k-clean: #0F766E; --k-keys: #B4231F;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151B; --surface: #1B2029; --ink: #EDF0F5; --muted: #9AA4B4; --line: #2D3441;
+  --accent: #8FA8FF; --accent-ink: #0E1530; --ok: #6FD39A; --soft: #232A36;
+  --small-bg: #1F2E54; --small-fg: #A9C2FF; --house-bg: #17382A; --house-fg: #9BDDB5;
+  --give-bg: #43320F; --give-fg: #FFCE85; --toss-bg: #2B303A; --toss-fg: #B4BBC8;
+  --hold-bg: #33264F; --hold-fg: #CDB6F5; --k-clean: #5EC8BD; --k-keys: #FF9A94; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12151B; --surface: #1B2029; --ink: #EDF0F5; --muted: #9AA4B4; --line: #2D3441;
+  --accent: #8FA8FF; --accent-ink: #0E1530; --ok: #6FD39A; --soft: #232A36;
+  --small-bg: #1F2E54; --small-fg: #A9C2FF; --house-bg: #17382A; --house-fg: #9BDDB5;
+  --give-bg: #43320F; --give-fg: #FFCE85; --toss-bg: #2B303A; --toss-fg: #B4BBC8;
+  --hold-bg: #33264F; --hold-fg: #CDB6F5; --k-clean: #5EC8BD; --k-keys: #FF9A94; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-body); margin: 0;
+  padding-block: 20px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.15; }
+h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.top { display: flex; flex-direction: column; gap: 14px; }
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.count { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.count b { font: 800 28px/1 var(--font-display); font-variant-numeric: tabular-nums; display: block; }
+.count span { font-size: 12.5px; color: var(--muted); }
+.bar { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.tabs button { background: none; border: 0; padding: 10px 14px; color: var(--muted); font-weight: 600; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 5px; letter-spacing: .02em; white-space: nowrap; }
+.d-small { background: var(--small-bg); color: var(--small-fg); }
+.d-house { background: var(--house-bg); color: var(--house-fg); }
+.d-give { background: var(--give-bg); color: var(--give-fg); }
+.d-toss { background: var(--toss-bg); color: var(--toss-fg); }
+.d-hold { background: var(--hold-bg); color: var(--hold-fg); }
+.k { text-transform: uppercase; font-size: 11px; letter-spacing: .06em; font-weight: 600; padding: 2px 8px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); }
+.k-heavy { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.k-husband { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.k-help { color: var(--accent); border-color: var(--accent); }
+.k-clean { color: var(--k-clean); border-color: var(--k-clean); }
+.k-keys { color: var(--k-keys); border-color: var(--k-keys); }
+
+/* tasks */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.dayhead { display: flex; flex-direction: column; gap: 6px; }
+.dayhead .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.nav { display: flex; gap: 8px; }
+.btn { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 13.5px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost { border-color: transparent; color: var(--muted); }
+.tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.task { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: flex-start; }
+.task:first-child { border-top: 0; }
+.task input[type=checkbox], .tick { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 7px; margin: 1px 0 0; background: var(--surface); cursor: pointer; display: grid; place-content: center; }
+.task input:checked, .tick:checked { background: var(--ok); border-color: var(--ok); }
+.task input:checked::after, .tick:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--surface); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.task .body { min-width: 0; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.task .txt { overflow-wrap: anywhere; }
+.task.done .txt { color: var(--muted); text-decoration: line-through; }
+.meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.must { color: var(--accent); font-weight: 600; }
+.sec { font: 600 12px var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 4px; }
+form.add { display: flex; gap: 8px; flex-wrap: wrap; }
+input[type=text], select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+form.add input[type=text] { flex: 1; min-width: 180px; }
+
+/* plan */
+.phase { display: flex; flex-direction: column; gap: 8px; }
+.phase h3 { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.daylist { display: flex; flex-direction: column; gap: 6px; }
+.dayrow { display: grid; grid-template-columns: 74px 1fr auto; gap: 10px; align-items: center; text-align: left; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.dayrow.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.dayrow .dt { font: 600 13px var(--font-body); font-variant-numeric: tabular-nums; }
+.dayrow .tt { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.dayrow .tt span.t { overflow-wrap: anywhere; }
+.pct { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* where */
+.dest { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.dest .card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
+.rule { font-weight: 600; }
+.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.kit .task { padding: 6px 0; align-items: center; }
+.kit .task input { margin: 0; }
+.outfits { display: flex; flex-direction: column; gap: 8px; }
+.outfits label { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: center; font-size: 13.5px; color: var(--muted); }
+ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+/* boxes */
+.boxlist { display: flex; flex-direction: column; }
+.box { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.box:first-child { border-top: 0; }
+.box .no { font: 800 18px var(--font-display); font-variant-numeric: tabular-nums; }
+.box .info { min-width: 0; overflow-wrap: anywhere; }
+.tally { display: flex; gap: 8px; flex-wrap: wrap; }
+.rules { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.status { font-size: 12.5px; color: var(--muted); }
+@media (max-width: 480px) { h1 { font-size: 26px; } .dayrow { grid-template-columns: 62px 1fr; } .dayrow .pct { grid-column: 2; } }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Move-Out Plan</h1>
+    <div class="counts" id="counts"></div>
+    <div><div class="bar" aria-hidden="true"><i id="overall"></i></div><p class="small muted" id="overallTxt" style="margin-top:6px"></p></div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </header>
+  <main id="main"></main>
+  <p class="status" id="status"></p>
+</div>
+
+<script>
+(function () {
+  /* ---------- plan data ---------- */
+  var DEST = { small: "Small apartment", house: "Family house", give: "Sell / donate", toss: "Toss", hold: "Undecided → family house" };
+  var KIND = { heavy: "Alone · big day", husband: "With husband", light: "Weekday · small", help: "Husband home", clean: "Cleaning", keys: "Keys" };
+  var EMPTY_DAY = "2026-12-16", KEYS_DAY = "2026-12-24";
+  var PHASES = [
+    { name: "1 · Sort and pack what you don't need", from: "2026-11-28", to: "2026-12-04" },
+    { name: "2 · Bed and essentials move, sofa goes", from: "2026-12-05", to: "2026-12-11" },
+    { name: "3 · Empty the apartment", from: "2026-12-12", to: "2026-12-16" },
+    { name: "4 · Cleaning only", from: "2026-12-17", to: "2026-12-23" },
+    { name: "5 · Keys", from: "2026-12-24", to: "2026-12-24" }
+  ];
+  function T(t, m, o) { o = o || {}; o.t = t; o.m = m; return o; }
+  var DAYS = [
+    { d: "2026-11-28", k: "heavy", title: "Big sort, day 1", goal: "Every room sorted into piles. Start with what you will not need in December.", tasks: [
+      T("Supplies check: boxes, tape, markers, bin bags. Write down what is missing and get it today.", 20, { must: 1 }),
+      T("Label system: write the five destination names on sheets of paper and put one in each landing zone on the floor (blue, green, amber, grey, purple).", 15, { must: 1 }),
+      T("Papers: gather every paper into one pile. Sort into: important (ID, lease, contracts, tax, medical) → small apt, archive → house, recycle.", 90, { must: 1, d: "small" }),
+      T("Books: all books into boxes for the family house. Keep at most 2 you are reading now.", 60, { d: "house" }),
+      T("Out-of-season and summer clothes straight into boxes.", 60, { d: "house" }),
+      T("Decor, frames, candles, shelf items: pack everything.", 60, { d: "house" }),
+      T("Kitchen pass 1: pack everything you did not use this week (appliances, extra plates, glasses, baking).", 75, { d: "house" }),
+      T("Beauty and bathroom split: daily things into a pouch (small apt), backups and duplicates → house, expired → toss.", 45),
+      T("Every box gets a destination label and a number the moment it is taped. Add it in the Boxes tab.", 15)
+    ] },
+    { d: "2026-11-29", k: "heavy", title: "Big sort, day 2", goal: "Essentials boxed and ready, bed day is easy, you know exactly what is left.", tasks: [
+      T("Choose the December outfits: 7 outfits you repeat until you are settled (see Where it goes tab). Pack them in one bag labeled DEC OUTFITS.", 45, { must: 1, d: "small" }),
+      T("Essentials box A: shower products, makeup, skincare, hair tools, meds, iPad, work bag contents, all chargers.", 45, { must: 1, d: "small" }),
+      T("Make a first-night bag: pajamas, toothbrush, towel, charger, tomorrow's outfit.", 15, { must: 1, d: "small" }),
+      T("Documents folder: passport/ID, lease and handover papers, bank cards, insurance. This travels with you, not in a box.", 20, { must: 1, d: "small" }),
+      T("Shoes: pick 3 pairs for December. Rest → house.", 20),
+      T("Linens: 2 bedding sets and 2 towels → small apt. Everything else → house.", 20),
+      T("Empty one storage spot at a time (under bed, closets, balcony, cupboard tops). Sort, never re-pack as-is.", 90),
+      T("Measure where the bed and desk go in the small apartment, plus the door and hallway width.", 20, { d: "small" }),
+      T("Take photos of the sofa, TV stand and big furniture. Decide each one: house, sell or small apt.", 15),
+      T("Set out tools for Dec 5: screwdriver, Allen keys, zip bags for screws, tape, blankets or straps.", 10),
+      T("Count boxes in the Boxes tab. Move anything not done into weekday tasks with the Do today button.", 15)
+    ] },
+    { d: "2026-11-30", k: "light", title: "Weekday: papers and the date", goal: "One short task. Everything else is a bonus.", tasks: [
+      T("Confirm the exact key-return date and time with your landlord. This plan assumes Dec 24.", 5, { must: 1 }),
+      T("Clear one drawer or shelf of papers.", 15, { must: 1 }),
+      T("If you pass the small apartment: drop off the DEC OUTFITS bag and first-night bag.", 20, { d: "small" })
+    ] },
+    { d: "2026-12-01", k: "light", title: "Weekday: bathroom", goal: "Short and finished.", tasks: [
+      T("Bathroom cabinet: toss expired items, pack backups.", 15, { must: 1 }),
+      T("Start a use-up food list: what is in the fridge, freezer and pantry.", 10, { d: "toss" }),
+      T("Kitchen pass 2: spices, tins, pantry items you will not cook with.", 20, { d: "house" })
+    ] },
+    { d: "2026-12-02", k: "light", title: "Weekday: one shelf", goal: "One section only.", tasks: [
+      T("Pack one shelf or bookcase section.", 20, { must: 1, d: "house" }),
+      T("Tape and label every box that is full. Stack by color near the door.", 15)
+    ] },
+    { d: "2026-12-03", k: "light", title: "Weekday: wardrobe", goal: "Clothes you will not wear this month leave the wardrobe.", tasks: [
+      T("Clothes pass 3: drawers and shelves. Anything not in the DEC OUTFITS list and not worn in a year: donate pile.", 20, { must: 1 }),
+      T("Photograph 3 things you want to sell and post them.", 20, { d: "give" }),
+      T("Pick a donation drop-off day and write it in the Dec 10 task.", 5, { d: "give" })
+    ] },
+    { d: "2026-12-04", k: "light", title: "Weekday: ready for bed day", goal: "Tomorrow is the bed move. Make sure nothing blocks it.", tasks: [
+      T("Walk the route from the bed to the front door. Clear anything in the way.", 10, { must: 1 }),
+      T("Check essentials box A and the first-night bag are done and by the door.", 10, { must: 1, d: "small" }),
+      T("Send your husband the Dec 5 and Dec 6 list (Husband tab).", 5, { must: 1 })
+    ] },
+    { d: "2026-12-05", k: "husband", title: "Bed day", goal: "Bed and desk in the small apartment, essentials delivered, you sleep there tonight or tomorrow. Nothing else is required today.", tasks: [
+      T("Show him the five destination zones and the list. Labels are final.", 10, { must: 1 }),
+      T("Take the bed apart. Put all screws in a zip bag and tape it to the frame.", 30, { w: "him", must: 1, d: "small" }),
+      T("Take the desk apart or wrap its corners.", 30, { w: "him", must: 1, d: "small" }),
+      T("Carry the bed, desk, and every blue-label box to the small apartment.", 60, { w: "him", must: 1, d: "small" }),
+      T("Put the bed together first, then the desk.", 45, { w: "him", must: 1, d: "small" }),
+      T("Make the bed with fresh sheets. Put bathroom things out so you can shower.", 20, { must: 1, d: "small" }),
+      T("If there is time: load the sofa and TV stand for the family house.", 45, { w: "him", d: "house" })
+    ] },
+    { d: "2026-12-06", k: "husband", title: "Settle in, trailer load 1", goal: "Work desk tested, first trailer load goes to the family house.", tasks: [
+      T("Unpack DEC OUTFITS, hang what you need. Everything else stays in the bag.", 30, { must: 1, d: "small" }),
+      T("Set up the work desk and test your work login and wifi before Monday.", 30, { must: 1, d: "small" }),
+      T("Trailer load 1: sofa, TV stand, and the green-label boxes to the family house.", 120, { w: "him", must: 1, d: "house" }),
+      T("Write the Missed list: everything you needed this weekend and did not have.", 10, { must: 1 }),
+      T("Agree the date and time for trailer load 2 (Dec 12).", 5, { w: "him" })
+    ] },
+    { d: "2026-12-07", k: "light", title: "Weekday: food and missed list", goal: "You sleep at the small apartment now. The old one is your storage room.", tasks: [
+      T("Use-up plan: plan 5 dinners from fridge, freezer and pantry. Stop buying groceries for the old kitchen.", 15, { must: 1, d: "toss" }),
+      T("Bring the items from your Missed list on your way back.", 15, { d: "small" })
+    ] },
+    { d: "2026-12-08", k: "light", title: "Weekday: kitchen", goal: "The kitchen is nearly packed.", tasks: [
+      T("Kitchen pass 3: pack everything except 1 plate set, 1 pan, 1 pot, kettle. Label and tape.", 20, { must: 1, d: "house" }),
+      T("Carry one bag of small-apartment things on your way.", 10, { d: "small" })
+    ] },
+    { d: "2026-12-09", k: "light", title: "Weekday: bathroom out", goal: "You shower in the small apartment, so the bathroom here can go.", tasks: [
+      T("Pack everything left in the old bathroom. Keep only toilet paper and a hand towel.", 20, { must: 1 }),
+      T("Post your sale items if you have not.", 10, { d: "give" })
+    ] },
+    { d: "2026-12-10", k: "light", title: "Weekday: wardrobe empty", goal: "Everything wearable is either in the small apartment or boxed.", tasks: [
+      T("Pack whatever is left in the wardrobe and drawers.", 25, { must: 1 }),
+      T("Donation drop-off or pickup: schedule it for Dec 12.", 10, { d: "give" })
+    ] },
+    { d: "2026-12-11", k: "light", title: "Weekday: ready for trailer 2", goal: "Tomorrow is the biggest load. Prepare it so it runs itself.", tasks: [
+      T("All boxes taped, labeled and stacked by the door in colour groups.", 30, { must: 1 }),
+      T("Write the leftover list: everything still in the apartment that is not a box.", 15, { must: 1 }),
+      T("Send your husband the Dec 12 and Dec 13 list (Husband tab).", 5, { must: 1 })
+    ] },
+    { d: "2026-12-12", k: "husband", title: "Trailer load 2", goal: "Biggest load of the whole move. Furniture first, boxes fill the gaps, fragile last.", tasks: [
+      T("Load order: big furniture first, then green boxes, fragile boxes last and on top.", 120, { w: "him", must: 1, d: "house" }),
+      T("Take donation boxes to the drop-off.", 45, { w: "him", d: "give" }),
+      T("Take trash and recycling out.", 20, { w: "him", d: "toss" }),
+      T("Stay in the apartment and direct. Tick boxes in the Boxes tab as they leave.", 30, { must: 1 }),
+      T("Take a photo of every room once it is empty.", 15)
+    ] },
+    { d: "2026-12-13", k: "husband", title: "Unload and clear", goal: "By tonight the apartment holds only the leftover list, cleaning supplies and a few last boxes.", tasks: [
+      T("Unload the trailer at the family house. Stack by room, not by random.", 60, { w: "him", must: 1, d: "house" }),
+      T("Update the leftover list: what is still in the apartment?", 20, { must: 1 }),
+      T("Carry the heavy leftover items.", 60, { w: "him", d: "house" }),
+      T("Remaining small-apartment boxes go over today.", 45, { w: "him", d: "small" })
+    ] },
+    { d: "2026-12-14", k: "light", title: "Weekday: leftover list", goal: "Do three items from the leftover list.", tasks: [
+      T("Do 3 items from the leftover list.", 20, { must: 1 }),
+      T("Junk run: anything broken or unwanted to the bins.", 15, { d: "toss" })
+    ] },
+    { d: "2026-12-15", k: "light", title: "Weekday: last items", goal: "Leftover list finished. Tomorrow is the empty check.", tasks: [
+      T("Finish the leftover list. Each item gets a destination or a bin.", 30, { must: 1 }),
+      T("Put the cleaning supplies in the kitchen so they are ready for Dec 17.", 10)
+    ] },
+    { d: "2026-12-16", k: "help", title: "Empty check", goal: "Deadline: nothing left in the apartment except cleaning supplies. Husband is home every day from today.", tasks: [
+      T("Open every drawer, cupboard, closet, the balcony and the space behind doors. Nothing inside.", 45, { must: 1 }),
+      T("Photograph every room, every cupboard and any damage, for the deposit.", 20, { must: 1 }),
+      T("Final car load: whatever is left.", 45, { w: "him" }),
+      T("Agree zones for the cleaning week: he takes weekday zones, you check them in the evening.", 15, { must: 1 })
+    ] },
+    { d: "2026-12-17", k: "clean", title: "Clean: kitchen", goal: "Kitchen finished by evening.", tasks: [
+      T("Empty and defrost the fridge and freezer. Wipe inside, leave the doors open.", 40, { w: "him", must: 1 }),
+      T("Cupboards and drawers: inside and outside.", 40, { w: "him", must: 1 }),
+      T("Oven, hob and extractor.", 40, { w: "him" }),
+      T("Sink, tap, tiles behind the sink.", 20, { w: "him" }),
+      T("Your 20-minute evening check of the kitchen.", 20)
+    ] },
+    { d: "2026-12-18", k: "clean", title: "Clean: bathroom", goal: "Bathroom finished by evening.", tasks: [
+      T("Tiles, shower, bath, grout and drain.", 45, { w: "him", must: 1 }),
+      T("Toilet, sink, tap, mirror, cabinets inside and out.", 30, { w: "him", must: 1 }),
+      T("Your 20-minute evening check of the bathroom.", 20)
+    ] },
+    { d: "2026-12-19", k: "clean", title: "Clean: rooms and windows", goal: "Everything above the floor is done.", tasks: [
+      T("Windows, sills and frames, inside.", 60, { must: 1 }),
+      T("Wardrobes and shelves: wipe inside.", 45, { w: "him", must: 1 }),
+      T("Radiators, light fixtures, switch plates and sockets.", 40, { w: "him" }),
+      T("Walls: wipe scuff marks. Door handles and doors.", 40)
+    ] },
+    { d: "2026-12-20", k: "clean", title: "Clean: hall and balcony", goal: "Every zone has had a first clean.", tasks: [
+      T("Hall, entry, shoe area, front door both sides.", 40, { must: 1 }),
+      T("Balcony or storage room.", 40, { w: "him" }),
+      T("Vacuum every room. Do not mop yet.", 45, { w: "him" })
+    ] },
+    { d: "2026-12-21", k: "clean", title: "Clean: touch-ups", goal: "Walk the apartment with a list and fix what you see.", tasks: [
+      T("Walk every room with the phone and note every spot still not clean.", 20, { must: 1 }),
+      T("Fix the list.", 60, { w: "him", must: 1 })
+    ] },
+    { d: "2026-12-22", k: "clean", title: "Clean: buffer day", goal: "Anything that slipped. If everything is finished, rest.", tasks: [
+      T("Finish whatever slipped from earlier days.", 45, { must: 1 }),
+      T("Take all trash and recycling out.", 15, { w: "him" })
+    ] },
+    { d: "2026-12-23", k: "clean", title: "Final walk-through", goal: "Floors last. Then lock the door.", tasks: [
+      T("Mop all floors, starting from the farthest room, ending at the door.", 60, { w: "him", must: 1 }),
+      T("Last trash out. Windows closed. Lights off.", 10, { must: 1 }),
+      T("Final photos of every room.", 15, { must: 1 })
+    ] },
+    { d: "2026-12-24", k: "keys", title: "Return the keys", goal: "Confirm the real date with your landlord. This plan assumed Dec 24.", tasks: [
+      T("Hand in all keys, spare keys and access cards. Get written confirmation.", 30, { must: 1 }),
+      T("Photograph the handover and keep the confirmation.", 10, { must: 1 })
+    ] }
+  ];
+  var KIT = [
+    { name: "Sleep", items: ["Bed frame and mattress", "2 bedding sets", "Pillows and blanket", "Pajamas", "First-night bag"] },
+    { name: "Work", items: ["iPad", "Laptop and work devices", "Every charger and cable", "Power strip and extension cord", "Work bag", "Desk lamp", "Headphones", "Notebooks and pens", "Work ID or badge"] },
+    { name: "Bathroom", items: ["Shower products", "Toothbrush and toothpaste", "Skincare", "Hair brush and hair tools", "2 towels and a bath mat", "Toilet paper", "Shower curtain and hooks", "Medication", "Razor"] },
+    { name: "Makeup", items: ["Makeup bag (everything)", "Mirror", "Cotton pads and remover", "Nail things"] },
+    { name: "Clothes", items: ["7 December outfits", "Underwear and socks for 10 days", "Coat, hat and gloves", "3 pairs of shoes", "Hangers", "Laundry basket", "Detergent", "Slippers"] },
+    { name: "Kitchen minimum", items: ["Kettle", "2 plates, bowls and cups", "Cutlery", "1 pot and 1 pan", "Knife and board", "Dish soap and sponge", "Coffee, tea and snacks", "Water bottle"] },
+    { name: "Papers and safety", items: ["Passport and ID", "Lease and handover papers", "Bank cards", "Insurance papers", "Spare keys (both apartments)", "Small tool kit"] },
+    { name: "Home basics", items: ["Bin bags", "Light bulbs", "Cleaning basics", "Umbrella", "Plants (if any)"] }
+  ];
+  var OUTFIT_SLOTS = ["Work 1", "Work 2", "Work 3", "Work 4", "Work 5", "Weekend 1", "Weekend 2"];
+
+  /* ---------- state ---------- */
+  var KEY = "moveout-v1";
+  var S = { done: {}, moved: {}, custom: [], boxes: [], outfits: [], t: 0 };
+  function loadLocal() { try { var r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r) S = Object.assign(S, r); } catch (e) {} }
+  loadLocal();
+  var ref = null, saveTimer = null, tab = "today", viewDay = null, statusMsg = "";
+  function setStatus(m) { statusMsg = m; var el = document.getElementById("status"); if (el) el.textContent = m; }
+  function save() {
+    S.t = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      ref.set({ json: JSON.stringify(S), t: S.t }).then(function () { setStatus("Saved"); }, function () { setStatus("Saved on this device only"); });
+    }, 500);
+  }
+
+  /* ---------- helpers ---------- */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function pd(iso) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function fmt(i, long) { return pd(i).toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "short" }); }
+  function daysBetween(a, b) { return Math.round((pd(b) - pd(a)) / 864e5); }
+  function todayIso() { return iso(new Date()); }
+  function chip(d) { return d ? '<span class="chip d-' + d + '">' + DEST[d] + "</span>" : ""; }
+
+  var FLAT = [];
+  DAYS.forEach(function (day) { day.tasks.forEach(function (t, i) { FLAT.push({ id: day.d + "-" + i, day: day.d, t: t.t, m: t.m, d: t.d, w: t.w, must: t.must, custom: false }); }); });
+  function allTasks() {
+    return FLAT.concat(S.custom.map(function (c) { return { id: c.id, day: c.day, t: c.t, m: c.m || 0, d: c.d, w: c.w, must: 0, custom: true }; }));
+  }
+  function effDay(t) { return S.moved[t.id] || t.day; }
+  function dayInfo(i) { return DAYS.filter(function (x) { return x.d === i; })[0]; }
+  function stats(list) { var n = list.length, d = list.filter(function (t) { return S.done[t.id]; }).length; return { n: n, d: d, p: n ? Math.round(d / n * 100) : 0 }; }
+
+  /* ---------- views ---------- */
+  function taskHtml(t, opts) {
+    opts = opts || {};
+    var done = !!S.done[t.id];
+    var meta = [];
+    if (t.must) meta.push('<span class="must">Must do</span>');
+    if (t.m) meta.push(t.m + " min");
+    if (t.w === "him") meta.push('<span class="chip d-small" style="background:var(--accent);color:var(--accent-ink)">Husband</span>');
+    if (t.d) meta.push(chip(t.d));
+    if (opts.fromDay) meta.push("planned " + fmt(t.day));
+    var act = "";
+    if (opts.carry) act += ' <button class="btn" data-act="pull" data-id="' + t.id + '">Do on this day</button>';
+    if (t.custom) act += ' <button class="btn ghost" data-act="rmtask" data-id="' + t.id + '" aria-label="Delete task">Delete</button>';
+    return '<li class="task' + (done ? " done" : "") + '"><input type="checkbox" id="c-' + t.id + '" data-act="tick" data-id="' + t.id + '"' + (done ? " checked" : "") + '><div class="body"><label for="c-' + t.id + '" class="txt">' + esc(t.t) + '</label><div class="meta">' + meta.join("<span>·</span>") + act + "</div></div></li>";
+  }
+  function sortTasks(a) { return a.slice().sort(function (x, y) { return (y.must || 0) - (x.must || 0); }); }
+
+  function viewToday() {
+    var first = DAYS[0].d, last = DAYS[DAYS.length - 1].d;
+    var cur = viewDay || (todayIso() < first ? first : todayIso() > last ? last : todayIso());
+    if (!dayInfo(cur)) { var best = DAYS.filter(function (x) { return x.d >= cur; })[0]; cur = best ? best.d : last; }
+    viewDay = cur;
+    var info = dayInfo(cur), tasks = allTasks().filter(function (t) { return effDay(t) === cur; });
+    var st = stats(tasks);
+    var idx = DAYS.indexOf(info), prev = DAYS[idx - 1], next = DAYS[idx + 1];
+    var carry = allTasks().filter(function (t) { return effDay(t) < cur && !S.done[t.id]; });
+    carry = sortTasks(carry).slice(0, 8);
+    var h = '<div class="card"><div class="dayhead"><div class="row"><span class="k k-' + info.k + '">' + KIND[info.k] + '</span><span class="muted small">' + fmt(cur, true) + (cur === todayIso() ? " · today" : "") + '</span></div><h2>' + esc(info.title) + '</h2><p class="muted">' + esc(info.goal) + '</p></div>';
+    h += '<div><div class="bar"><i style="width:' + st.p + '%"></i></div><p class="small muted" style="margin-top:6px">' + st.d + " of " + st.n + " done for this day</p></div>";
+    h += '<ul class="tasks">' + sortTasks(tasks).map(function (t) { return taskHtml(t); }).join("") + "</ul>";
+    h += '<form class="add" id="addTask"><input type="text" id="newTask" placeholder="Add a task to this day" aria-label="New task"><select id="newDest" aria-label="Destination"><option value="">No label</option>' + Object.keys(DEST).map(function (k) { return '<option value="' + k + '">' + DEST[k] + "</option>"; }).join("") + '</select><button class="btn primary" type="submit">Add</button></form>';
+    h += '<div class="nav"><button class="btn" data-act="goday" data-day="' + (prev ? prev.d : "") + '"' + (prev ? "" : " disabled") + '>Previous day</button><button class="btn" data-act="goday" data-day="' + (next ? next.d : "") + '"' + (next ? "" : " disabled") + '>Next day</button>' + (cur !== todayIso() ? '<button class="btn ghost" data-act="gotoday">Go to today</button>' : "") + "</div></div>";
+    if (carry.length) h += '<div class="card"><h3>Not done yet from earlier days</h3><p class="muted small">Tick them if they are done, or pull them onto this day.</p><ul class="tasks">' + carry.map(function (t) { return taskHtml(t, { carry: 1, fromDay: 1 }); }).join("") + "</ul></div>";
+    return h;
+  }
+
+  function viewPlan() {
+    var t0 = todayIso(), all = allTasks();
+    return PHASES.map(function (p) {
+      var ds = DAYS.filter(function (x) { return x.d >= p.from && x.d <= p.to; });
+      var ts = all.filter(function (t) { var e = effDay(t); return e >= p.from && e <= p.to; }), st = stats(ts);
+      return '<section class="phase"><h3><span>' + p.name + '</span><span class="pct">' + st.d + "/" + st.n + '</span></h3><div class="daylist">' +
+        ds.map(function (x) {
+          var s = stats(all.filter(function (t) { return effDay(t) === x.d; }));
+          return '<button class="dayrow' + (x.d === t0 ? " today" : "") + '" data-act="goday" data-day="' + x.d + '" data-open="1"><span class="dt">' + fmt(x.d) + '</span><span class="tt"><span class="t">' + esc(x.title) + '</span><span><span class="k k-' + x.k + '">' + KIND[x.k] + '</span></span></span><span class="pct">' + s.p + "%</span></button>";
+        }).join("") + "</div></section>";
+    }).join("");
+  }
+
+  function viewWhere() {
+    var h = '<div class="card"><h2>Where does it go?</h2><p class="muted">Ask these in order. Stop at the first yes. Do not spend more than 30 seconds on an item.</p><ol class="steps">' +
+      '<li>Will you use it every day before January? → ' + chip("small") + "</li>" +
+      "<li>Is it broken, expired or trash? → " + chip("toss") + "</li>" +
+      "<li>Have you not used it in a year, or do you have a duplicate? → " + chip("give") + "</li>" +
+      "<li>Is it big, out of season, or for the new apartment? → " + chip("house") + "</li>" +
+      "<li>Still not sure? → " + chip("hold") + " Put it in an UNDECIDED box and do not open it again until January.</li></ol></div>";
+    h += '<div class="dest" style="margin-top:12px">';
+    h += destCard("small", "Used every day until January", ["Bed, mattress and work desk", "Your 7 December outfits", "Shower products and makeup", "iPad, work bag, chargers", "Documents folder", "2 bedding sets, 2 towels"]);
+    h += destCard("house", "Big, bulky, or not needed before January", ["Big sofa and TV stand", "Summer and out-of-season clothes", "Books and archive papers", "Decor, frames, candles", "Extra kitchenware and appliances", "Spare linens, backup products"]);
+    h += destCard("give", "Not worth moving twice", ["Clothes not worn in a year", "Duplicates", "Things you can sell this week", "Pick one drop-off day"]);
+    h += destCard("toss", "Goes in the bin", ["Expired products and food", "Old receipts and junk mail", "Broken things", "Half-empty and unused samples"]);
+    h += destCard("hold", "Decide in January", ["Anything unsure after 30 seconds", "Label the box UNDECIDED", "It goes with the family house boxes"]);
+    h += "</div>";
+    h += '<div class="card" style="margin-top:12px"><h2>December starter kit</h2><p class="muted">Tick each thing when it is in the small apartment. This is the list for things you might forget.</p><div class="kit">' +
+      KIT.map(function (g, gi) {
+        return "<div><h3>" + g.name + '</h3><ul class="tasks">' + g.items.map(function (it, i) {
+          var id = "kit-" + gi + "-" + i, dn = !!S.done[id];
+          return '<li class="task' + (dn ? " done" : "") + '"><input type="checkbox" id="c-' + id + '" data-act="tick" data-id="' + id + '"' + (dn ? " checked" : "") + '><label for="c-' + id + '" class="txt">' + esc(it) + "</label></li>";
+        }).join("") + "</ul></div>";
+      }).join("") + "</div></div>";
+    h += '<div class="card" style="margin-top:12px"><h2>December outfits</h2><p class="muted">Wear these on repeat until you are settled. Type what each one is.</p><div class="outfits">' +
+      OUTFIT_SLOTS.map(function (s, i) { return '<label>' + s + '<input type="text" id="outfit-' + i + '" data-outfit="' + i + '" value="' + esc(S.outfits[i] || "") + '" placeholder="e.g. black trousers, grey knit, boots"></label>'; }).join("") + "</div></div>";
+    return h;
+  }
+  function destCard(k, rule, items) {
+    return '<div class="card">' + chip(k) + '<p class="rule">' + rule + "</p><ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul></div>";
+  }
+
+  function viewBoxes() {
+    var tally = Object.keys(DEST).map(function (k) { var n = S.boxes.filter(function (b) { return b.d === k; }).length; return n ? chip(k).replace("</span>", ": " + n + "</span>") : ""; }).join("");
+    var next = S.boxes.reduce(function (m, b) { return Math.max(m, b.n); }, 0) + 1;
+    var h = '<div class="card"><h2>Boxes</h2><p class="muted">Write the number and destination on every box. Add it here so you always know where something is.</p>' +
+      '<form class="add" id="addBox"><input type="text" id="boxNo" value="' + next + '" aria-label="Box number" style="width:70px;flex:none;min-width:0"><select id="boxDest" aria-label="Destination">' + Object.keys(DEST).map(function (k) { return '<option value="' + k + '">' + DEST[k] + "</option>"; }).join("") + '</select><input type="text" id="boxText" placeholder="What is in it? e.g. kitchen: baking pans" aria-label="Contents"><button class="btn primary" type="submit">Add box</button></form>';
+    h += '<div class="tally">' + (tally || '<span class="muted small">No boxes yet.</span>') + "</div>";
+    h += '<div class="boxlist">' + S.boxes.slice().sort(function (a, b) { return b.n - a.n; }).map(function (b) {
+      return '<div class="box"><span class="no">#' + esc(b.n) + '</span><span class="info">' + chip(b.d) + " " + esc(b.t || "") + '</span><button class="btn ghost" data-act="rmbox" data-id="' + b.id + '" aria-label="Delete box ' + esc(b.n) + '">Delete</button></div>';
+    }).join("") + "</div></div>";
+    return h;
+  }
+
+  function viewHusband() {
+    var h = '<div class="card"><h2>Husband list</h2><p class="muted">Send him this page. It shows only his tasks, in order, one day at a time.</p><ol class="steps">' +
+      "<li>Do the top task that is not ticked. Do not skip ahead.</li>" +
+      "<li>Labels are final. A box with no label goes to the hall zone and waits for me.</li>" +
+      "<li>Work 45 minutes, then take 10 minutes off. Set a phone timer.</li>" +
+      "<li>If you find something new, put it in an UNDECIDED box. No debate.</li></ol></div>";
+    var days = DAYS.filter(function (x) { return allTasks().some(function (t) { return t.w === "him" && effDay(t) === x.d; }); });
+    h += days.map(function (x) {
+      var ts = allTasks().filter(function (t) { return t.w === "him" && effDay(t) === x.d; });
+      return '<div class="card" style="margin-top:12px"><div class="dayhead"><div class="row"><span class="k k-' + x.k + '">' + KIND[x.k] + '</span><span class="muted small">' + fmt(x.d, true) + "</span></div><h3>" + esc(x.title) + '</h3></div><ul class="tasks">' + sortTasks(ts).map(function (t) { return taskHtml(t); }).join("") + "</ul></div>";
+    }).join("");
+    return h;
+  }
+
+  var TABS = [["today", "Today"], ["plan", "Plan"], ["where", "Where it goes"], ["boxes", "Boxes"], ["husband", "Husband"]];
+  function render() {
+    var all = allTasks(), st = stats(all), t0 = todayIso();
+    document.getElementById("counts").innerHTML =
+      '<div class="count"><b>' + Math.max(0, daysBetween(t0, EMPTY_DAY)) + '</b><span>days until the apartment is empty (Dec 16)</span></div>' +
+      '<div class="count"><b>' + Math.max(0, daysBetween(t0, KEYS_DAY)) + '</b><span>days until the keys go back (Dec 24)</span></div>';
+    document.getElementById("overall").style.width = st.p + "%";
+    document.getElementById("overallTxt").textContent = st.d + " of " + st.n + " tasks done (" + st.p + "%)";
+    document.getElementById("tabs").innerHTML = TABS.map(function (x) { return '<button data-tab="' + x[0] + '"' + (tab === x[0] ? ' aria-current="true"' : "") + ">" + x[1] + "</button>"; }).join("");
+    var v = { today: viewToday, plan: viewPlan, where: viewWhere, boxes: viewBoxes, husband: viewHusband }[tab] || viewToday;
+    document.getElementById("main").innerHTML = v();
+    setStatus(statusMsg);
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (e) {
+    var tb = e.target.closest("[data-tab]");
+    if (tb) { setTab(tb.getAttribute("data-tab")); return; }
+    var a = e.target.closest("[data-act]"); if (!a) return;
+    var act = a.getAttribute("data-act"), id = a.getAttribute("data-id");
+    if (act === "goday") { var d = a.getAttribute("data-day"); if (!d) return; viewDay = d; if (a.getAttribute("data-open")) setTab("today"); else render(); return; }
+    if (act === "gotoday") { viewDay = null; render(); return; }
+    if (act === "pull") { S.moved[id] = viewDay; save(); render(); return; }
+    if (act === "rmtask") { S.custom = S.custom.filter(function (c) { return c.id !== id; }); save(); render(); return; }
+    if (act === "rmbox") { S.boxes = S.boxes.filter(function (b) { return b.id !== id; }); save(); render(); return; }
+  });
+  document.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el.getAttribute && el.getAttribute("data-act") === "tick") { var id = el.getAttribute("data-id"); if (el.checked) S.done[id] = 1; else delete S.done[id]; save(); render(); }
+  });
+  document.addEventListener("input", function (e) {
+    var el = e.target, o = el.getAttribute && el.getAttribute("data-outfit");
+    if (o !== null && o !== undefined) { S.outfits[+o] = el.value; save(); }
+  });
+  document.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (e.target.id === "addTask") {
+      var v = document.getElementById("newTask").value.trim(); if (!v) return;
+      S.custom.push({ id: "x" + Date.now(), day: viewDay, t: v, d: document.getElementById("newDest").value || undefined });
+      save(); render();
+    }
+    if (e.target.id === "addBox") {
+      var n = parseInt(document.getElementById("boxNo").value, 10) || 0;
+      S.boxes.push({ id: "b" + Date.now(), n: n, d: document.getElementById("boxDest").value, t: document.getElementById("boxText").value.trim() });
+      save(); render();
+    }
+  });
+  function setTab(t) { tab = t; try { history.replaceState(null, "", "#" + t); } catch (e) { location.hash = t; } render(); window.scrollTo(0, 0); }
+  window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (TABS.some(function (x) { return x[0] === h; }) && h !== tab) { tab = h; render(); } });
+  var h0 = location.hash.slice(1); if (TABS.some(function (x) { return x[0] === h0; })) tab = h0;
+
+  render();
+
+  /* ---------- shared saving ---------- */
+  if (window.claude && claude.use) {
+    claude.use("db").then(function (db) {
+      if (!db) { setStatus("Saved on this device only"); return; }
+      ref = db.doc("app/state");
+      ref.onSnapshot(function (snap) {
+        if (!snap.exists) { save(); return; }
+        var r = snap.data();
+        if (r && r.t > (S.t || 0)) {
+          try { S = Object.assign({ done: {}, moved: {}, custom: [], boxes: [], outfits: [] }, JSON.parse(r.json)); S.t = r.t; } catch (x) { return; }
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (x) {}
+          var ae = document.activeElement;
+          if (!(ae && (ae.tagName === "INPUT" || ae.tagName === "SELECT"))) render();
+        } else if (r && (S.t || 0) > r.t) { save(); }
+        setStatus("Saved and shared");
+      }, function () { setStatus("Saved on this device only"); });
+    }, function () { setStatus("Saved on this device only"); });
+  }
+})();
+</script>
