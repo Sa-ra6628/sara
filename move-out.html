@@ -155,29 +155,32 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
   ];
   function T(t, m, o) { o = o || {}; o.t = t; o.m = m; return o; }
   var DAYS = [
-    { d: "2026-11-28", k: "heavy", title: "Big sort, day 1", goal: "Every room sorted into piles. Start with what you will not need in December.", tasks: [
-      T("Supplies check: boxes, tape, markers, bin bags. Write down what is missing and get it today.", 20, { must: 1 }),
-      T("Label system: write the five destination names on sheets of paper and put one in each landing zone on the floor (blue, green, amber, grey, purple).", 15, { must: 1 }),
-      T("Papers: gather every paper into one pile. Sort into: important (ID, lease, contracts, tax, medical) → small apt, archive → house, recycle.", 90, { must: 1, d: "small" }),
-      T("Books: all books into boxes for the family house. Keep at most 2 you are reading now.", 60, { d: "house" }),
-      T("Out-of-season and summer clothes straight into boxes.", 60, { d: "house" }),
-      T("Decor, frames, candles, shelf items: pack everything.", 60, { d: "house" }),
-      T("Kitchen pass 1: pack everything you did not use this week (appliances, extra plates, glasses, baking).", 75, { d: "house" }),
-      T("Beauty and bathroom split: daily things into a pouch (small apt), backups and duplicates → house, expired → toss.", 45),
-      T("Every box gets a destination label and a number the moment it is taped. Add it in the Boxes tab.", 15)
+    { d: "2026-11-28", k: "heavy", seq: 1, title: "Start here: trash, laundry, clothes", goal: "Do these in order, top to bottom. No folding today. The washing machine runs all day while you sort.", tasks: [
+      T("Get about 20 large bin bags, tape, a marker, and any boxes, big bags, suitcases or pillowcases you can borrow. Only go shopping if you have to.", 20, { must: 1 }),
+      T("Trash sweep, 20-minute timer: pick up only the obvious trash (wrappers, empties, junk) into one bag. This gives you floor space.", 20, { must: 1, d: "toss" }),
+      T("Start laundry load 1 now with whatever is clearly dirty. Keep the machine running all day.", 10, { must: 1 }),
+      T("Clear the bed. It is your sorting table.", 10, { must: 1 }),
+      T("Clothes round 1: pull ALL clothes onto the bed and the floor next to it: wardrobe, chairs, floor, bags, drawers. One pile, no sorting yet.", 40, { must: 1 }),
+      T("Clothes round 2: touch each item once and put it into one of 4 zones. A: clean and keep. B: dirty or unsure if clean (wash). C: donate or toss (bag it). D: out of season (summer). Unsure if clean = B. Hesitate more than 5 seconds on keeping = C bag labeled UNDECIDED.", 90, { must: 1 }),
+      T("Do not fold. Zone D goes into labeled bags or boxes as it is. Zone C bags go to the front door and stay closed.", 20, { d: "house" }),
+      T("Laundry loop: when a load finishes, dry it, then drop each item into zone A or D at once. Start the next load from zone B. Repeat until zone B is empty.", 20, { must: 1 }),
+      T("Shoes: line them all up in one row. Pick 3 pairs for December. Worn-out pairs go in a bag (toss). The rest go in a box for the family house.", 30),
+      T("Add the boxes and bags you filled in the Boxes tab, with the destination.", 15)
     ] },
-    { d: "2026-11-29", k: "heavy", title: "Big sort, day 2", goal: "Essentials boxed and ready, bed day is easy, you know exactly what is left.", tasks: [
-      T("Choose the December outfits: 7 outfits you repeat until you are settled (see Where it goes tab). Pack them in one bag labeled DEC OUTFITS.", 45, { must: 1, d: "small" }),
+    { d: "2026-11-29", k: "heavy", seq: 1, title: "Kitchen, art, essentials", goal: "Kitchen and decor are decided in short rounds, then you pack your essentials.", tasks: [
+      T("Laundry: finish what is left. Anything washed goes straight to its zone: A (keep), D (house) or C (donate).", 20, { must: 1 }),
+      T("December outfits: from zone A pick 7 outfits and 10 days of underwear and socks. Put them in one bag labeled DEC OUTFITS. Fold only these, if you want to.", 45, { must: 1, d: "small" }),
+      T("Kitchen food, one cabinet at a time: take everything out and sort into 3 piles. Expired or stale → bin. Sealed and fine → a Use up shelf. Too much of it → donate.", 45, { must: 1, d: "toss" }),
+      T("Kitchen tools: keep 1 pot, 1 pan, a kettle, 2 plates, bowls and cups, cutlery and a knife. Everything else goes in labeled boxes for the family house.", 40, { d: "house" }),
+      T("Art, canvases and decor: take a photo of each one. Toss or donate by default. Keep only the ones you love, in a maximum of 1 box.", 30),
       T("Essentials box A: shower products, makeup, skincare, hair tools, meds, iPad, work bag contents, all chargers.", 45, { must: 1, d: "small" }),
-      T("Make a first-night bag: pajamas, toothbrush, towel, charger, tomorrow's outfit.", 15, { must: 1, d: "small" }),
+      T("First-night bag: pajamas, toothbrush, towel, charger, tomorrow's outfit.", 15, { must: 1, d: "small" }),
       T("Documents folder: passport/ID, lease and handover papers, bank cards, insurance. This travels with you, not in a box.", 20, { must: 1, d: "small" }),
-      T("Shoes: pick 3 pairs for December. Rest → house.", 20),
-      T("Linens: 2 bedding sets and 2 towels → small apt. Everything else → house.", 20),
-      T("Empty one storage spot at a time (under bed, closets, balcony, cupboard tops). Sort, never re-pack as-is.", 90),
+      T("Papers: put every loose paper in one bag labeled PAPERS. Sort it during the week.", 15),
+      T("Linens: 2 bedding sets and 2 towels → small apt. The rest → house.", 20),
       T("Measure where the bed and desk go in the small apartment, plus the door and hallway width.", 20, { d: "small" }),
-      T("Take photos of the sofa, TV stand and big furniture. Decide each one: house, sell or small apt.", 15),
-      T("Set out tools for Dec 5: screwdriver, Allen keys, zip bags for screws, tape, blankets or straps.", 10),
-      T("Count boxes in the Boxes tab. Move anything not done into weekday tasks with the Do today button.", 15)
+      T("Set out the bed tools: screwdriver, Allen keys, zip bags for screws, tape, blankets or straps.", 10),
+      T("Count boxes and bags in the Boxes tab. Anything not finished goes onto a weekday with Do on this day.", 15)
     ] },
     { d: "2026-11-30", k: "light", title: "Weekday: papers and the date", goal: "One short task. Everything else is a bonus.", tasks: [
       T("Confirm the exact key-return date and time with your landlord. This plan assumes Dec 24.", 5, { must: 1 }),
@@ -194,7 +197,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
       T("Tape and label every box that is full. Stack by color near the door.", 15)
     ] },
     { d: "2026-12-03", k: "light", title: "Weekday: wardrobe", goal: "Clothes you will not wear this month leave the wardrobe.", tasks: [
-      T("Clothes pass 3: drawers and shelves. Anything not in the DEC OUTFITS list and not worn in a year: donate pile.", 20, { must: 1 }),
+      T("Wash, dry and sort any clothes still left. Dirty or unsure → wash. Not worn in a year → donate bag.", 20, { must: 1 }),
       T("Photograph 3 things you want to sell and post them.", 20, { d: "give" }),
       T("Pick a donation drop-off day and write it in the Dec 10 task.", 5, { d: "give" })
     ] },
@@ -384,7 +387,7 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
     carry = sortTasks(carry).slice(0, 8);
     var h = '<div class="card"><div class="dayhead"><div class="row"><span class="k k-' + info.k + '">' + KIND[info.k] + '</span><span class="muted small">' + fmt(cur, true) + (cur === todayIso() ? " · today" : "") + '</span></div><h2>' + esc(info.title) + '</h2><p class="muted">' + esc(info.goal) + '</p></div>';
     h += '<div><div class="bar"><i style="width:' + st.p + '%"></i></div><p class="small muted" style="margin-top:6px">' + st.d + " of " + st.n + " done for this day</p></div>";
-    h += '<ul class="tasks">' + sortTasks(tasks).map(function (t) { return taskHtml(t); }).join("") + "</ul>";
+    h += '<ul class="tasks">' + (info.seq ? tasks : sortTasks(tasks)).map(function (t) { return taskHtml(t); }).join("") + "</ul>";
     h += '<form class="add" id="addTask"><input type="text" id="newTask" placeholder="Add a task to this day" aria-label="New task"><select id="newDest" aria-label="Destination"><option value="">No label</option>' + Object.keys(DEST).map(function (k) { return '<option value="' + k + '">' + DEST[k] + "</option>"; }).join("") + '</select><button class="btn primary" type="submit">Add</button></form>';
     h += '<div class="nav"><button class="btn" data-act="goday" data-day="' + (prev ? prev.d : "") + '"' + (prev ? "" : " disabled") + '>Previous day</button><button class="btn" data-act="goday" data-day="' + (next ? next.d : "") + '"' + (next ? "" : " disabled") + '>Next day</button>' + (cur !== todayIso() ? '<button class="btn ghost" data-act="gotoday">Go to today</button>' : "") + "</div></div>";
     if (carry.length) h += '<div class="card"><h3>Not done yet from earlier days</h3><p class="muted small">Tick them if they are done, or pull them onto this day.</p><ul class="tasks">' + carry.map(function (t) { return taskHtml(t, { carry: 1, fromDay: 1 }); }).join("") + "</ul></div>";
