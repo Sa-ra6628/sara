@@ -1,116 +1,113 @@
 <title>Move-Out Plan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
 <style>
-/* Layout: one pink column. "Do this now" card on top, short task list below, timer bar fixed at the bottom. Single light look on purpose: black text on pink and white. */
+/* Layout: calm single column, lots of white space, hairlines instead of boxes. One soft pink accent, black text. */
 :root {
-  --font-display: "Fredoka", "Nunito", system-ui, sans-serif;
-  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bg: #FFE9F1; --surface: #FFFFFF; --ink: #111111; --muted: #3F2F37; --line: #F5B5CF;
-  --pink: #FF8DB8; --pink-deep: #FF5C9D; --soft: #FFF3F8;
-  --small-bg: #CFE4FF; --house-bg: #CDF1DB; --give-bg: #FFE2B0; --toss-bg: #E6E4EA; --hold-bg: #E5D5FB;
-  --k-heavy: #FFB3CF; --k-husband: #BFD9FF; --k-light: #FFF1A8; --k-help: #D5C4FF; --k-clean: #BDEFD6; --k-keys: #FFC2B0;
+  --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #FFF8FA; --surface: #FFFFFF; --ink: #111111; --muted: #4A3F44; --line: #F1DDE5;
+  --pink: #F77FAD; --pink-soft: #FFE6EE;
+  --c-small: #7FB2F5; --c-house: #6FCF97; --c-give: #F5B65C; --c-toss: #A9A4AD; --c-hold: #B596EE; --c-him: #7FB2F5;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font: 500 17px/1.45 var(--font-body); margin: 0;
-  background-image: radial-gradient(#FFD3E4 1.5px, transparent 1.5px); background-size: 22px 22px;
-  padding-block: 20px 190px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.15; font-weight: 600; text-wrap: balance; }
-h1 { font-size: 34px; } h2 { font-size: 26px; } h3 { font-size: 19px; }
+body { background: var(--bg); color: var(--ink); font: 500 17px/1.5 var(--font); margin: 0;
+  padding-block: 24px 180px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3 { font-family: var(--font); margin: 0; line-height: 1.2; font-weight: 800; text-wrap: balance; }
+h1 { font-size: 26px; } h2 { font-size: 24px; } h3 { font-size: 17px; }
 p { margin: 0; }
 .muted { color: var(--muted); } .small { font-size: 14.5px; }
 button, input, select { font: inherit; color: var(--ink); }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-.top { display: flex; flex-direction: column; gap: 12px; }
-.counts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.count { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 10px 14px; }
-.count b { font: 600 34px/1 var(--font-display); display: block; font-variant-numeric: tabular-nums; }
-.count span { font-size: 14px; font-weight: 700; }
-.bar { height: 14px; background: var(--surface); border: 2px solid var(--line); border-radius: 99px; overflow: hidden; }
-.bar > i { display: block; height: 100%; background: var(--pink-deep); border-radius: 99px; transition: width .3s; }
-.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-.tabs button { background: var(--surface); border: 2px solid var(--line); border-radius: 99px; padding: 8px 16px; font-weight: 800; white-space: nowrap; }
-.tabs button[aria-current="true"] { background: var(--pink); border-color: var(--ink); }
+.top { display: flex; flex-direction: column; gap: 14px; }
+.counts { display: flex; gap: 28px; }
+.count b { font-weight: 800; font-size: 30px; line-height: 1; display: block; font-variant-numeric: tabular-nums; }
+.count span { font-size: 14px; }
+.bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--pink); border-radius: 99px; transition: width .3s; }
+.tabs { display: flex; gap: 20px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.tabs button { background: none; border: 0; padding: 8px 0; font-weight: 700; white-space: nowrap; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-current="true"] { color: var(--ink); border-bottom-color: var(--pink); }
 
-.chip { display: inline-flex; font-size: 13px; font-weight: 800; padding: 2px 10px; border-radius: 99px; white-space: nowrap; color: var(--ink); }
-.d-small { background: var(--small-bg); } .d-house { background: var(--house-bg); } .d-give { background: var(--give-bg); } .d-toss { background: var(--toss-bg); } .d-hold { background: var(--hold-bg); } .d-him { background: var(--k-husband); }
-.k { font-size: 13px; font-weight: 800; padding: 2px 10px; border-radius: 99px; color: var(--ink); }
-.k-heavy { background: var(--k-heavy); } .k-husband { background: var(--k-husband); } .k-light { background: var(--k-light); } .k-help { background: var(--k-help); } .k-clean { background: var(--k-clean); } .k-keys { background: var(--k-keys); }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--line)); }
+.d-small { --c: var(--c-small); } .d-house { --c: var(--c-house); } .d-give { --c: var(--c-give); } .d-toss { --c: var(--c-toss); } .d-hold { --c: var(--c-hold); } .d-him { --c: var(--c-him); }
+.k { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 
-.card { background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 4px 0 var(--line); }
-.focus { background: var(--pink); border-color: var(--ink); box-shadow: 0 5px 0 var(--ink); }
-.focus .big { font: 600 25px/1.2 var(--font-display); }
-.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.btn { background: var(--surface); border: 2px solid var(--ink); border-radius: 99px; padding: 8px 16px; font-weight: 800; font-size: 16px; }
-.btn.ok { background: #FFF3A6; }
-.btn.small { padding: 4px 12px; font-size: 14px; }
-.btn.ghost { border-color: transparent; text-decoration: underline; padding: 4px 8px; }
-.btn:disabled { opacity: .4; cursor: default; }
+.card { display: flex; flex-direction: column; gap: 14px; }
+.card.boxed { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.focus { background: var(--pink-soft); border-radius: 14px; padding: 18px; }
+.focus .big { font-size: 24px; font-weight: 800; line-height: 1.25; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn { background: var(--surface); border: 1px solid var(--ink); border-radius: 99px; padding: 8px 18px; font-weight: 700; font-size: 16px; }
+.btn.ok { background: var(--pink); border-color: var(--pink); }
+.btn.small { padding: 3px 12px; font-size: 14px; border-color: var(--line); }
+.btn.ghost { border-color: transparent; text-decoration: underline; padding: 3px 8px; }
+.btn:disabled { opacity: .35; cursor: default; }
 .tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.task { display: flex; gap: 12px; padding: 11px 0; border-top: 2px dotted var(--line); align-items: flex-start; }
+.task { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); align-items: flex-start; }
 .task:first-child { border-top: 0; }
-input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 28px; height: 28px; border: 3px solid var(--ink); border-radius: 10px; margin: 0; background: var(--surface); cursor: pointer; display: grid; place-content: center; }
-input[type=checkbox]:checked { background: var(--pink-deep); }
-input[type=checkbox]:checked::after { content: ""; width: 7px; height: 13px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px,-1px); }
-.task .body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; border: 2px solid var(--ink); border-radius: 50%; margin: 1px 0 0; background: var(--surface); cursor: pointer; display: grid; place-content: center; }
+input[type=checkbox]:checked { background: var(--pink); border-color: var(--pink); }
+input[type=checkbox]:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.task .body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .task .txt { overflow-wrap: anywhere; font-weight: 700; }
-.task.done .txt { text-decoration: line-through; opacity: .55; }
-.meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 14px; font-weight: 700; }
-details.more summary { cursor: pointer; font-size: 14px; font-weight: 700; text-decoration: underline; list-style: none; }
+.task.done .txt { text-decoration: line-through; opacity: .5; }
+.meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 14px; color: var(--muted); }
+details.more summary { cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; list-style: none; }
 details.more summary::-webkit-details-marker { display: none; }
 details.more p { font-size: 15px; margin-top: 4px; }
 form.add { display: flex; gap: 8px; flex-wrap: wrap; }
-input[type=text], select { background: var(--surface); border: 2px solid var(--ink); border-radius: 14px; padding: 8px 12px; min-width: 0; }
+input[type=text], select { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; }
 form.add input[type=text] { flex: 1; min-width: 160px; }
 .nav { display: flex; gap: 8px; flex-wrap: wrap; }
 
-.phase { display: flex; flex-direction: column; gap: 8px; }
-.phase h3 { display: flex; justify-content: space-between; gap: 8px; }
-.daylist { display: flex; flex-direction: column; gap: 8px; }
-.dayrow { display: grid; grid-template-columns: 84px 1fr auto; gap: 10px; align-items: center; text-align: left; width: 100%; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 10px 14px; }
-.dayrow.today { border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
-.dayrow .dt { font-weight: 800; font-size: 15px; }
-.dayrow .tt { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; font-weight: 700; }
-.pct { font-weight: 800; font-size: 14px; }
+.phase { display: flex; flex-direction: column; gap: 4px; }
+.phase h3 { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 6px; }
+.daylist { display: flex; flex-direction: column; }
+.dayrow { display: grid; grid-template-columns: 84px 1fr auto; gap: 10px; align-items: center; text-align: left; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 12px 0; }
+.dayrow.today .dt { background: var(--pink-soft); border-radius: 6px; padding: 0 6px; }
+.dayrow .dt { font-weight: 700; font-size: 15px; justify-self: start; }
+.dayrow .tt { min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; font-weight: 700; }
+.pct { font-size: 14px; color: var(--muted); }
 
-.dest { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-.dest ul, ol.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 3px; }
-.rule { font-weight: 800; }
-.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.dest { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.dest ul, ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
+.rule { font-weight: 700; }
+.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
 .kit .task { padding: 6px 0; align-items: center; border-top: 0; }
 .outfits { display: flex; flex-direction: column; gap: 8px; }
 .outfits label { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: center; font-weight: 700; }
-.box { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 2px dotted var(--line); }
+.box { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
 .box:first-child { border-top: 0; }
-.box .no { font: 600 20px var(--font-display); }
-.box .info { min-width: 0; overflow-wrap: anywhere; }
-.tally { display: flex; gap: 8px; flex-wrap: wrap; }
-.status { font-size: 14px; font-weight: 700; }
+.box .no { font-weight: 800; font-size: 18px; }
+.box .info { min-width: 0; overflow-wrap: anywhere; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tally { display: flex; gap: 14px; flex-wrap: wrap; }
+.status { font-size: 13.5px; color: var(--muted); }
 
 /* timer */
-#timer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 3px solid var(--ink);
+#timer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line);
   padding: 10px max(16px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
-#timer .in { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
-#timer .line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-#tmTime { font: 600 38px/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 4.2ch; }
-#tmLabel { flex: 1; min-width: 100px; font-weight: 800; overflow-wrap: anywhere; }
-#tmBar { height: 10px; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--soft); }
-#tmBar i { display: block; height: 100%; background: var(--pink-deep); width: 0; }
-#timer.finished { background: #FFF3A6; }
+#timer .in { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+#timer .line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#tmTime { font-weight: 800; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; min-width: 4.2ch; }
+#tmLabel { flex: 1; min-width: 100px; font-weight: 600; overflow-wrap: anywhere; }
+#tmBar { height: 4px; border-radius: 99px; overflow: hidden; background: var(--line); }
+#tmBar i { display: block; height: 100%; background: var(--pink); width: 0; }
+#timer.finished { background: var(--pink-soft); }
 #timer.finished #tmTime { animation: blink 0.8s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .25; } }
-@media (max-width: 480px) { h1 { font-size: 30px; } .dayrow { grid-template-columns: 70px 1fr; } .dayrow .pct { grid-column: 2; } }
+@media (max-width: 480px) { .dayrow { grid-template-columns: 70px 1fr; } .dayrow .pct { grid-column: 2; } }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } #timer.finished #tmTime { animation: none; } }
 </style>
 
 <div class="wrap">
   <header class="top">
-    <h1>Move-Out Plan ♡</h1>
+    <h1>Move-Out Plan</h1>
     <div class="counts" id="counts"></div>
     <div><div class="bar" aria-hidden="true"><i id="overall"></i></div><p class="small" id="overallTxt" style="margin-top:6px"></p></div>
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
@@ -336,7 +333,7 @@ form.add input[type=text] { flex: 1; min-width: 160px; }
     if (!ref) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      ref.set({ json: JSON.stringify(S), t: S.t }).then(function () { setStatus("Saved ♡"); }, function () { setStatus("Saved on this device only"); });
+      ref.set({ json: JSON.stringify(S), t: S.t }).then(function () { setStatus("Saved"); }, function () { setStatus("Saved on this device only"); });
     }, 500);
   }
 
@@ -379,7 +376,7 @@ form.add input[type=text] { flex: 1; min-width: 160px; }
     if (TM.running && left <= 0) { TM.running = false; TM.left = 0; TM.finished = true; relWake(); beep(); }
     var m = Math.floor(left / 60), s = left % 60;
     document.getElementById("tmTime").textContent = ("0" + m).slice(-2) + ":" + ("0" + s).slice(-2);
-    document.getElementById("tmLabel").textContent = TM.finished ? "Time's up ♡ Nice work!" : (TM.label || "Pick a time");
+    document.getElementById("tmLabel").textContent = TM.finished ? "Time's up" : (TM.label || "Pick a time");
     document.getElementById("tmFill").style.width = (TM.total ? Math.round((TM.total - left) / TM.total * 100) : 0) + "%";
     document.getElementById("tmPlay").textContent = TM.running ? "Pause" : "Start";
     document.getElementById("tmPlay").disabled = !TM.running && left <= 0;
@@ -418,13 +415,13 @@ form.add input[type=text] { flex: 1; min-width: 160px; }
     var idx = DAYS.indexOf(info), prev = DAYS[idx - 1], next = DAYS[idx + 1];
     var carry = sortTasks(allTasks().filter(function (t) { return effDay(t) < cur && !S.done[t.id]; })).slice(0, 8);
     var focus = ordered.filter(function (t) { return !S.done[t.id]; })[0];
-    var h = '<div class="card"><div class="row"><span class="k k-' + info.k + '">' + KIND[info.k] + '</span><span class="small" style="font-weight:700">' + fmt(cur, true) + (cur === todayIso() ? " · today" : "") + "</span></div><h2>" + esc(info.title) + '</h2><p class="muted">' + esc(info.goal) + "</p>" +
+    var h = '<div class="card"><div class="row"><span class="k k-' + info.k + '">' + KIND[info.k] + '</span><span class="small">' + fmt(cur, true) + (cur === todayIso() ? " · today" : "") + "</span></div><h2>" + esc(info.title) + '</h2><p class="muted">' + esc(info.goal) + "</p>" +
       '<div class="bar"><i style="width:' + st.p + '%"></i></div><p class="small">' + st.d + " of " + st.n + " done</p></div>";
     if (focus) {
-      h += '<div class="card focus"><p class="small" style="font-weight:800">DO THIS NOW</p><p class="big">' + esc(focus.t) + "</p>" + (focus.more ? '<p class="small">' + esc(focus.more) + "</p>" : "") +
+      h += '<div class="card focus"><p class="k">Do this now</p><p class="big">' + esc(focus.t) + "</p>" + (focus.more ? '<p class="small">' + esc(focus.more) + "</p>" : "") +
         '<div class="row">' + (focus.m ? '<button class="btn" data-act="timer" data-min="' + focus.m + '" data-label="' + esc(focus.t) + '">▶ Start ' + focus.m + " min</button>" : "") + '<button class="btn ok" data-act="finish" data-id="' + focus.id + '">Done ✓</button></div></div>';
     } else if (tasks.length) {
-      h += '<div class="card focus"><p class="big">All done for this day ♡</p></div>';
+      h += '<div class="card focus"><p class="big">All done for today</p></div>';
     }
     h += '<div class="card"><h3>All tasks today</h3><ul class="tasks">' + ordered.map(function (t) { return taskHtml(t); }).join("") + "</ul>" +
       '<form class="add" id="addTask"><input type="text" id="newTask" placeholder="Add a task" aria-label="New task"><select id="newDest" aria-label="Label"><option value="">No label</option>' + Object.keys(DEST).map(function (k) { return '<option value="' + k + '">' + DEST[k] + "</option>"; }).join("") + '</select><button class="btn" type="submit">Add</button></form>' +
@@ -489,7 +486,7 @@ form.add input[type=text] { flex: 1; min-width: 160px; }
     var days = DAYS.filter(function (x) { return allTasks().some(function (t) { return t.w === "him" && effDay(t) === x.d; }); });
     return h + days.map(function (x) {
       var ts = allTasks().filter(function (t) { return t.w === "him" && effDay(t) === x.d; });
-      return '<div class="card"><div class="row"><span class="k k-' + x.k + '">' + KIND[x.k] + '</span><span class="small" style="font-weight:700">' + fmt(x.d, true) + "</span></div><h3>" + esc(x.title) + '</h3><ul class="tasks">' + sortTasks(ts).map(function (t) { return taskHtml(t); }).join("") + "</ul></div>";
+      return '<div class="card"><div class="row"><span class="k k-' + x.k + '">' + KIND[x.k] + '</span><span class="small">' + fmt(x.d, true) + "</span></div><h3>" + esc(x.title) + '</h3><ul class="tasks">' + sortTasks(ts).map(function (t) { return taskHtml(t); }).join("") + "</ul></div>";
     }).join("");
   }
 
@@ -561,7 +558,7 @@ form.add input[type=text] { flex: 1; min-width: 160px; }
           var ae = document.activeElement;
           if (!(ae && (ae.tagName === "INPUT" || ae.tagName === "SELECT"))) render();
         } else if (r && (S.t || 0) > r.t) { save(); }
-        setStatus("Saved ♡");
+        setStatus("Saved");
       }, function () { setStatus("Saved on this device only"); });
     }, function () { setStatus("Saved on this device only"); });
   }
