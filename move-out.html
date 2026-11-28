@@ -155,28 +155,31 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
   ];
   function T(t, m, o) { o = o || {}; o.t = t; o.m = m; return o; }
   var DAYS = [
-    { d: "2026-11-28", k: "heavy", seq: 1, title: "Start here: trash, laundry, clothes", goal: "Do these in order, top to bottom. No folding today. The washing machine runs all day while you sort.", tasks: [
-      T("Get about 20 large bin bags, tape, a marker, and any boxes, big bags, suitcases or pillowcases you can borrow. Only go shopping if you have to.", 20, { must: 1 }),
-      T("Trash sweep, 20-minute timer: pick up only the obvious trash (wrappers, empties, junk) into one bag. This gives you floor space.", 20, { must: 1, d: "toss" }),
-      T("Start laundry load 1 now with whatever is clearly dirty. Keep the machine running all day.", 10, { must: 1 }),
-      T("Clear the bed. It is your sorting table.", 10, { must: 1 }),
-      T("Clothes round 1: pull ALL clothes onto the bed and the floor next to it: wardrobe, chairs, floor, bags, drawers. One pile, no sorting yet.", 40, { must: 1 }),
-      T("Clothes round 2: touch each item once and put it into one of 4 zones. A: clean and keep. B: dirty or unsure if clean (wash). C: donate or toss (bag it). D: out of season (summer). Unsure if clean = B. Hesitate more than 5 seconds on keeping = C bag labeled UNDECIDED.", 90, { must: 1 }),
+    { d: "2026-11-28", k: "heavy", seq: 1, title: "Start here: recycling, dishes, laundry, clothes", goal: "Do these in order, top to bottom. No folding today. By 9 pm the bed must be clear so you can sleep.", tasks: [
+      T("Get about 20 large bin bags, tape and a marker. Only go shopping if you have to.", 20, { must: 1 }),
+      T("15-minute recycling sweep: magazines and newspapers from the hall shelf and floor into paper recycling. Takeaway boxes and food waste from the living room table into the trash.", 15, { must: 1, d: "toss" }),
+      T("Dishes: carry every plate and cup from the living room and counters to the sink. Wash them or run the dishwasher so the counters are clear.", 20, { must: 1 }),
+      T("Start laundry load 1 now: the clothes in the bathroom baskets and the towels on the floor.", 10, { must: 1 }),
+      T("Clear the bed: move the duvet and pillows to the sofa for now. The bed is your sorting table.", 10, { must: 1 }),
+      T("Clothes round 1: bring ALL clothes to the bedroom: sofa, wardrobe floor, dresser drawers, bags on the floor, anything in the hall or bathroom. One pile on the bed and floor. Clothes already hanging in the wardrobe stay there for now.", 40, { must: 1 }),
+      T("Clothes round 2: touch each item once and put it in one of 4 zones. A: clean and keep. B: dirty or unsure if clean (wash). C: donate or toss (bag it). D: out of season. Unsure if clean = B. Hesitate more than 5 seconds on keeping = C bag labeled UNDECIDED.", 90, { must: 1 }),
       T("Do not fold. Zone D goes into labeled bags or boxes as it is. Zone C bags go to the front door and stay closed.", 20, { d: "house" }),
-      T("Laundry loop: when a load finishes, dry it, then drop each item into zone A or D at once. Start the next load from zone B. Repeat until zone B is empty.", 20, { must: 1 }),
-      T("Shoes: line them all up in one row. Pick 3 pairs for December. Worn-out pairs go in a bag (toss). The rest go in a box for the family house.", 30),
-      T("Add the boxes and bags you filled in the Boxes tab, with the destination.", 15)
+      T("Laundry loop: wash zone B only. You have 2 drying racks, so one load per rack at a time. Plan 2 or 3 loads today, the rest tomorrow and during the week. Dry items go straight to zone A or D.", 20, { must: 1 }),
+      T("Shoes: line up the hall shoes and the ones on the floor in one row. Pick 3 pairs for December. Worn-out pairs go in a bag (toss). The rest go in a box for the family house.", 30),
+      T("By 9 pm: make the bed. Anything still unsorted goes in bags labeled UNSORTED, in one corner.", 10, { must: 1 }),
+      T("Add the boxes and bags you filled in the Boxes tab, with the destination.", 10)
     ] },
-    { d: "2026-11-29", k: "heavy", seq: 1, title: "Kitchen, art, essentials", goal: "Kitchen and decor are decided in short rounds, then you pack your essentials.", tasks: [
-      T("Laundry: finish what is left. Anything washed goes straight to its zone: A (keep), D (house) or C (donate).", 20, { must: 1 }),
+    { d: "2026-11-29", k: "heavy", seq: 1, title: "Bathroom, kitchen, drawers, essentials", goal: "Bathroom and essentials first, because you need them on bed day. The rest is bonus.", tasks: [
+      T("Laundry: keep the loop going. Anything washed goes straight to zone A, D or C.", 20, { must: 1 }),
       T("December outfits: from zone A pick 7 outfits and 10 days of underwear and socks. Put them in one bag labeled DEC OUTFITS. Fold only these, if you want to.", 45, { must: 1, d: "small" }),
-      T("Kitchen food, one cabinet at a time: take everything out and sort into 3 piles. Expired or stale → bin. Sealed and fine → a Use up shelf. Too much of it → donate.", 45, { must: 1, d: "toss" }),
-      T("Kitchen tools: keep 1 pot, 1 pan, a kettle, 2 plates, bowls and cups, cutlery and a knife. Everything else goes in labeled boxes for the family house.", 40, { d: "house" }),
-      T("Art, canvases and decor: take a photo of each one. Toss or donate by default. Keep only the ones you love, in a maximum of 1 box.", 30),
-      T("Essentials box A: shower products, makeup, skincare, hair tools, meds, iPad, work bag contents, all chargers.", 45, { must: 1, d: "small" }),
+      T("Makeup and skincare counter (on the washing machine): 3 piles. Daily makeup, skincare, contact lens solution, eye drops and hair tools → small apt (Essentials box A). Backups → house. Dried out, empty or expired → toss.", 60, { must: 1, d: "small" }),
+      T("Medicines and supplements from the kitchen upper cabinet: check expiry, put the ones you use in Essentials box A.", 15, { must: 1, d: "small" }),
       T("First-night bag: pajamas, toothbrush, towel, charger, tomorrow's outfit.", 15, { must: 1, d: "small" }),
       T("Documents folder: passport/ID, lease and handover papers, bank cards, insurance. This travels with you, not in a box.", 20, { must: 1, d: "small" }),
-      T("Papers: put every loose paper in one bag labeled PAPERS. Sort it during the week.", 15),
+      T("Kitchen tall cupboard: cereal and snacks go on a Use up shelf, cleaning supplies go in a box for the cleaning week.", 20, { d: "toss" }),
+      T("Kitchen tools: keep 1 pot, 1 pan, the kettle, 2 plates, bowls and cups, cutlery and a knife. Everything else, including the air fryer, goes in labeled boxes for the family house.", 40, { d: "house" }),
+      T("TV stand drawers, one drawer at a time: papers → one bag labeled PAPERS, cables and chargers → Essentials box A or a CABLES box, everything else → UNDECIDED box.", 45),
+      T("Art, canvas, frames and decor (including the canvas leaning near the desk): photograph each, toss or donate by default, keep only favorites in 1 box.", 30),
       T("Linens: 2 bedding sets and 2 towels → small apt. The rest → house.", 20),
       T("Measure where the bed and desk go in the small apartment, plus the door and hallway width.", 20, { d: "small" }),
       T("Set out the bed tools: screwdriver, Allen keys, zip bags for screws, tape, blankets or straps.", 10),
@@ -415,8 +418,8 @@ ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column;
       "<li>Is it big, out of season, or for the new apartment? → " + chip("house") + "</li>" +
       "<li>Still not sure? → " + chip("hold") + " Put it in an UNDECIDED box and do not open it again until January.</li></ol></div>";
     h += '<div class="dest" style="margin-top:12px">';
-    h += destCard("small", "Used every day until January", ["Bed, mattress and work desk", "Your 7 December outfits", "Shower products and makeup", "iPad, work bag, chargers", "Documents folder", "2 bedding sets, 2 towels"]);
-    h += destCard("house", "Big, bulky, or not needed before January", ["Big sofa and TV stand", "Summer and out-of-season clothes", "Books and archive papers", "Decor, frames, candles", "Extra kitchenware and appliances", "Spare linens, backup products"]);
+    h += destCard("small", "Used every day until January", ["Bed, mattress and work desk", "Your 7 December outfits", "Shower products and makeup", "iPad, work bag, chargers", "Documents folder", "2 bedding sets, 2 towels", "Light-up vanity mirror, if it fits"]);
+    h += destCard("house", "Big, bulky, or not needed before January", ["Sofa with chaise, TV stand and TV, glass coffee table, rug", "Summer and out-of-season clothes", "Books and archive papers", "Decor, frames, candles", "Extra kitchenware and appliances", "Spare linens, backup products"]);
     h += destCard("give", "Not worth moving twice", ["Clothes not worn in a year", "Duplicates", "Things you can sell this week", "Pick one drop-off day"]);
     h += destCard("toss", "Goes in the bin", ["Expired products and food", "Old receipts and junk mail", "Broken things", "Half-empty and unused samples"]);
     h += destCard("hold", "Decide in January", ["Anything unsure after 30 seconds", "Label the box UNDECIDED", "It goes with the family house boxes"]);
